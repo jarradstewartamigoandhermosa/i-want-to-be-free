@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e0f2fe">
+  <meta name="description" content="A free, private, offline-friendly set of grounding and breathing exercises for difficult moments.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>I Want To Be Free</title>
+  <style>
+    :root{color-scheme:light;--bg:#eff8ff;--surface:#fff;--soft:#e5f4fb;--ink:#12253a;--muted:#42566a;--line:#c9e2ef;--blue:#087db5;--teal:#087f77;--amber:#9a5200}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#dceefa);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body.night{color-scheme:dark;--bg:#21170d;--surface:#332315;--soft:#49321b;--ink:#fff1cf;--muted:#f2d89e;--line:#684821;--blue:#d58a26;--teal:#e39b2a;background:linear-gradient(180deg,#21170d,#38230d)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.wrap{max-width:760px;margin:auto;padding:18px 16px 110px}.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 6px 24px #1232440b;margin:14px 0}.eyebrow{font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.7rem,6vw,2.25rem);line-height:1.15;margin:12px 0 6px}h2{font-size:1.35rem;margin-bottom:8px}h3{font-size:1.08rem;margin-bottom:6px}.muted{color:var(--muted)}.badge{display:inline-block;background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700}.header-row,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:11px 15px;background:var(--blue);color:white;font-weight:700}.btn.secondary{background:var(--teal)}.btn.ghost{color:var(--ink);background:var(--soft);border:1px solid var(--line)}.btn.small{padding:8px 11px;font-size:.88rem}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.choice{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:130px}.choice[aria-pressed=true]{border:2px solid var(--blue);background:var(--soft)}.choice strong{display:block;margin:7px 0}.flow[hidden],.section[hidden]{display:none!important}.flow{margin-top:14px}.timer{text-align:center;padding:18px 8px}.phase{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}.seconds{font-size:3.3rem;font-variant-numeric:tabular-nums;font-weight:800;line-height:1.15;margin:6px}.cue{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.tabs{position:fixed;z-index:5;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #102e4430}.tab{border:0;border-radius:14px;background:transparent;padding:8px 4px;font-size:.78rem;font-weight:700}.tab[aria-current=page]{background:var(--blue);color:#fff}.banner{position:sticky;top:8px;background:#fff2cc;border:1px solid #e8c86c;padding:11px 14px;border-radius:14px;z-index:4}.night .banner{background:#52380d;color:#fff1cf}.list{padding-left:22px}.check{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--soft);border-radius:12px;margin:8px 0}.check input{width:19px;height:19px;margin-top:3px;accent-color:var(--blue)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--soft);padding:14px;border-radius:16px}.stat strong{font-size:1.7rem;display:block}.entry{padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.danger{color:#a12727;background:#fff0f0;border:1px solid #efb8b8}.disclaimer{font-size:.88rem;background:var(--soft);padding:14px;border-radius:16px}footer{font-size:.83rem;color:var(--muted);text-align:center;margin:24px 0 0}@media(max-width:560px){.choices{grid-template-columns:1fr}.choice{min-height:0}.wrap{padding-top:10px}.card{padding:17px}.tab{font-size:.7rem}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="header-row"><span class="badge">Offline-friendly · No account · No analytics</span><button class="btn ghost small" id="sound" type="button" aria-pressed="false">Sound off</button></div>
+      <h1>I Want To Be Free</h1>
+      <p class="muted">A calm, private toolkit for cravings, anxious moments, and restless nights.</p>
+      <p class="muted" style="font-size:.88rem;margin-bottom:0">By Jarrad J Stewart, Independent Researcher — Dedicated to Amigo and Hermosa</p>
+    </header>
+    <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+    <main>
+      <section class="section" id="page-brakes">
+        <div class="card">
+          <div class="eyebrow">Choose a short reset</div><h2>What would help right now?</h2>
+          <p class="muted">Pick a gentle exercise. You can stop or change it at any time. Keep your breathing comfortable—there is no need to force a deep breath.</p>
+          <div class="choices">
+            <button class="choice" data-mode="craving" aria-pressed="true"><span>🌊</span><strong>Craving / urge</strong><span class="muted">A paced breathing reset and grounding cue · 3 min</span></button>
+            <button class="choice" data-mode="wired" aria-pressed="false"><span>⚡</span><strong>Wired / panicky</strong><span class="muted">Gentle longer-exhale pacing and sensory grounding · 2 min</span></button>
+            <button class="choice" data-mode="sleep" aria-pressed="false"><span>🌙</span><strong>Restless night</strong><span class="muted">Warm colors, quiet imagery, and a body scan</span></button>
+          </div>
+        </div>
+        <article class="card flow" id="flow-craving">
+          <div class="eyebrow">Physiological-sigh-inspired pacing</div><h2>Inhale gently · small top-up · slow exhale</h2>
+          <div class="timer" aria-live="polite"><div class="phase" id="phase">Ready</div><div class="seconds" id="seconds">03:00</div><div class="muted" id="cycle">Follow your own comfortable pace</div></div>
+          <div class="cue" id="somatic">Let your shoulders soften. Rest your tongue and unclench your jaw.</div>
+          <div class="actions"><button class="btn" id="start">Start 3-minute reset</button><button class="btn ghost" id="reset">Reset</button><button class="btn secondary" id="wave">Wave passed · log it</button><button class="btn ghost small" id="next-cue">Next grounding cue</button></div>
+        </article>
+        <article class="card flow" id="flow-wired" hidden>
+          <div class="eyebrow">Gentle breathing and grounding</div><h2>Make the exhale easy and unhurried</h2>
+          <div class="timer" aria-live="polite"><div class="phase" id="wired-phase">Ready</div><div class="seconds" id="wired-seconds">02:00</div><div class="muted">Breathe comfortably; skip the pacing if it feels unpleasant.</div></div>
+          <div class="cue"><strong>5–4–3–2–1 grounding</strong><div id="checks"></div></div>
+          <div class="actions"><button class="btn" id="wired-start">Start 2-minute reset</button><button class="btn ghost" id="wired-reset">Reset</button><button class="btn secondary" id="wired-wave">Settled · log it</button></div>
+        </article>
+        <article class="card flow" id="flow-sleep" hidden>
+          <div class="eyebrow">Quiet night mode</div><h2>Give your attention an easy place to rest</h2>
+          <div class="cue" style="text-align:center"><span class="badge" id="letter">Letter: C</span><p id="image" style="font-size:1.25rem;font-weight:750;margin:14px 0">Candlelight on a quiet wooden table</p><p class="muted">Imagine the scene briefly, without trying to solve anything.</p><div class="actions" style="justify-content:center"><button class="btn" id="new-image">New quiet image</button><button class="btn ghost" id="auto-image">Auto-cycle off</button><button class="btn secondary" id="sleep-wave">Resting · log it</button></div></div>
+          <div class="cue"><div class="row"><strong id="body-area">1. Jaw, eyes, and brow</strong><div class="actions"><button class="btn ghost small" id="prev-body">Previous</button><button class="btn ghost small" id="next-body">Next area</button></div></div><p id="body-prompt" style="margin:8px 0 0">Let your jaw loosen slightly. Soften the muscles around your eyes and allow the bed or chair to support you.</p></div>
+        </article>
+      </section>
+      <section class="section" id="page-cards" hidden>
+        <div class="card"><div class="eyebrow">Short reads</div><h2>Understand the moment</h2><p class="muted">Brief, general information—not a diagnosis or treatment plan.</p></div>
+        <article class="card"><div class="eyebrow">Urges</div><h3>An urge can change</h3><p>Cravings and strong feelings often rise and fall. Pausing, noticing sensations, and choosing one small next step may help create space before acting.</p></article>
+        <article class="card"><div class="eyebrow">Attention</div><h3>Notice the cue</h3><p>Stress, tiredness, places, and routines can prompt familiar habits. Naming what is happening can make it easier to decide what you want to do next.</p></article>
+        <article class="card"><div class="eyebrow">Breathing</div><h3>Keep it comfortable</h3><p>Some people find slow, easy breathing calming. There is no single rhythm that works for everyone. Return to normal breathing or stop if you feel dizzy or uncomfortable.</p></article>
+        <article class="card"><div class="eyebrow">Sleep</div><h3>Rest still counts</h3><p>A difficult night can feel frustrating. Gentle imagery or a quiet body scan may offer a low-effort focus; you do not have to force sleep.</p></article>
+      </section>
+      <section class="section" id="page-log" hidden>
+        <div class="card"><div class="eyebrow">Stored on this device only</div><h2>Your check-ins</h2><p class="muted">No account or sync. Clearing browser data also clears this log.</p><div class="stats"><div class="stat">Waves logged<strong id="count">0</strong></div><div class="stat">Day streak<strong id="streak">0</strong></div></div>
+          <p style="margin:18px 0 8px"><strong>Optional context</strong></p><div class="actions" id="tags"></div><p style="margin-top:16px"><button class="btn" id="manual-log">+ Log a check-in</button> <button class="btn danger" id="wipe">Wipe local data</button></p><div id="logs" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="section" id="page-science" hidden>
+        <div class="card"><div class="eyebrow">About this project</div><h2>A small, privacy-first pilot</h2><p>This app offers breathing prompts, sensory grounding, quiet imagery, and a private local check-in log. It does not collect or transmit personal data by design.</p><h3>Important</h3><p class="disclaimer">This is a self-guided wellness tool, not medical care, diagnosis, or a substitute for professional support. Stop any exercise that feels uncomfortable. If you may be in immediate danger or need urgent help, contact local emergency services or a trusted health professional.</p><p>Created by <strong>Jarrad J Stewart, Independent Researcher</strong> — Dedicated to Amigo and Hermosa.</p></div>
+      </section>
+    </main>
+    <footer>Free to use · Your check-ins stay in this browser</footer>
+  </div>
+  <nav class="tabs" aria-label="Main sections"><button class="tab" data-page="brakes" aria-current="page">🛑<br>Reset</button><button class="tab" data-page="cards">🧠<br>Learn</button><button class="tab" data-page="log">📓<br>Log</button><button class="tab" data-page="science">ℹ️<br>About</button></nav>
+<script>
+(() => {
+  'use strict';
+  const KEY='iwantbefree.v1', defaults={count:0,streak:0,lastDay:'',logs:[],tag:'Stressed'};
+  let state; try { state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}; if(!Array.isArray(state.logs)) state.logs=[]; } catch { state={...defaults}; }
+  const $=id=>document.getElementById(id), banner=$('banner');
+  function say(message){banner.textContent=message;banner.hidden=false;clearTimeout(say.timer);say.timer=setTimeout(()=>banner.hidden=true,4500)}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{say('Could not save in this browser. You can still use the exercises.')}}
+  const dayKey=()=>new Date().toLocaleDateString('en-CA');
+  function renderLog(){ $('count').textContent=String(state.count);$('streak').textContent=String(state.streak);$('tags').replaceChildren();['Tired','Stressed','Lonely','Bored','Cue'].forEach(tag=>{const b=document.createElement('button');b.className='btn '+(state.tag===tag?'':'ghost');b.textContent=tag;b.onclick=()=>{state.tag=tag;save();renderLog()};$('tags').append(b)});const list=$('logs');list.replaceChildren();if(!state.logs.length){const p=document.createElement('p');p.className='muted';p.textContent='No check-ins yet.';list.append(p);return}state.logs.slice(0,12).forEach(item=>{const row=document.createElement('div');row.className='entry';row.textContent=`${item.tag} · ${item.when}`;list.append(row)}) }
+  function logWave(){const today=dayKey(),yesterday=new Date(Date.now()-86400000).toLocaleDateString('en-CA');state.count++;state.streak=state.lastDay===today?Math.max(1,state.streak):state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;state.logs.unshift({tag:state.tag,when:new Date().toLocaleString()});state.logs=state.logs.slice(0,40);save();renderLog();say('Check-in saved on this device.')}
+  $('manual-log').onclick=logWave;$('wave').onclick=logWave;$('wired-wave').onclick=logWave;$('sleep-wave').onclick=logWave;
+  document.querySelectorAll('.tab').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.removeAttribute('aria-current'));button.setAttribute('aria-current','page');document.querySelectorAll('.section').forEach(s=>s.hidden=true);$('page-'+button.dataset.page).hidden=false;document.body.classList.toggle('night',button.dataset.page==='brakes'&&mode==='sleep');if(button.dataset.page==='log')renderLog()});
+  let mode='craving';const modes=['craving','wired','sleep'];function setMode(next){stopTimer();mode=next;document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));modes.forEach(m=>$('flow-'+m).hidden=m!==mode);document.body.classList.toggle('night',mode==='sleep');document.querySelector('meta[name=theme-color]').content=mode==='sleep'?'#21170d':'#e0f2fe'}
+  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  let activeTimer=null,elapsed=0,last=0,modeTime=180000;const cues=['Let your shoulders soften. Rest your tongue and unclench your jaw.','Feel your feet supported by the floor. Let your hands rest open.','Notice one sensation in your body without needing to change it.','Let your belly soften and your face relax.'];let cueIndex=0;
+  function fmt(ms){const s=Math.ceil(ms/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+  function tick(now){if(!activeTimer)return;elapsed=Math.min(modeTime,elapsed+now-last);last=now;const left=modeTime-elapsed;if(mode==='craving'){$('seconds').textContent=fmt(left);const phase=elapsed%10000<2500?'Inhale gently':elapsed%10000<4000?'Small top-up':'Slow exhale';$('phase').textContent=phase;$('cycle').textContent=`Cycle ${Math.floor(elapsed/10000)+1} · follow a comfortable breath`;}else{$('wired-seconds').textContent=fmt(left);$('wired-phase').textContent=elapsed%11000<4000?'Inhale gently':'Exhale comfortably';}if(left<=0){stopTimer();say('Reset complete. Notice what might help next.');return}activeTimer=requestAnimationFrame(tick)}
+  function stopTimer(){if(activeTimer)cancelAnimationFrame(activeTimer);activeTimer=null}
+  function startTimer(duration,isWired){if(activeTimer){stopTimer();return}if(elapsed>=duration)elapsed=0;modeTime=duration;last=performance.now();activeTimer=requestAnimationFrame(tick);if(isWired)$('wired-start').textContent='Pause reset';else $('start').textContent='Pause reset'}
+  $('start').onclick=()=>{startTimer(180000,false);$('start').textContent=activeTimer?'Pause reset':'Resume reset'};$('reset').onclick=()=>{stopTimer();elapsed=0;$('seconds').textContent='03:00';$('phase').textContent='Ready';$('start').textContent='Start 3-minute reset'};
+  $('wired-start').onclick=()=>{startTimer(120000,true);$('wired-start').textContent=activeTimer?'Pause reset':'Resume reset'};$('wired-reset').onclick=()=>{stopTimer();elapsed=0;$('wired-seconds').textContent='02:00';$('wired-phase').textContent='Ready';$('wired-start').textContent='Start 2-minute reset'};
+  $('next-cue').onclick=()=>{$('somatic').textContent=cues[cueIndex++%cues.length]};
+  const senses=['Name 5 things you can see','Notice 4 things you can touch','Listen for 3 distinct sounds','Notice 2 scents or air sensations','Take 1 easy grounding breath'];senses.forEach((text,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';const span=document.createElement('span');span.textContent=`${5-i} — ${text}`;label.append(input,span);$('checks').append(label)});
+  const images=[['C','Candlelight on a quiet wooden table'],['M','Moss growing over a smooth stone'],['B','A soft blanket folded at the foot of a bed'],['R','Slow rain tapping on a dark window'],['S','Quiet waves washing over pale sand'],['L','A lantern glowing beside a garden path']];let imageIndex=0;function newImage(){imageIndex=(imageIndex+1)%images.length;$('letter').textContent='Letter: '+images[imageIndex][0];$('image').textContent=images[imageIndex][1]}$('new-image').onclick=newImage;
+  const bodySteps=[['1. Jaw, eyes, and brow','Let your jaw loosen slightly. Soften the muscles around your eyes and allow the bed or chair to support you.'],['2. Neck and shoulders','Allow your shoulders to rest. Imagine the back of your neck becoming easy and unhurried.'],['3. Arms and hands','Let your arms feel supported. Uncurl your fingers if that feels comfortable.'],['4. Chest and abdomen','Notice the natural rise and fall of your breathing without trying to change it.'],['5. Hips, legs, and feet','Let your legs rest. Feel the support beneath your heels and toes.']];let bodyIndex=0;function showBody(){ $('body-area').textContent=bodySteps[bodyIndex][0];$('body-prompt').textContent=bodySteps[bodyIndex][1] }$('next-body').onclick=()=>{bodyIndex=(bodyIndex+1)%bodySteps.length;showBody()};$('prev-body').onclick=()=>{bodyIndex=(bodyIndex+bodySteps.length-1)%bodySteps.length;showBody()};
+  let auto=null;$('auto-image').onclick=()=>{if(auto){clearInterval(auto);auto=null;$('auto-image').textContent='Auto-cycle off'}else{newImage();auto=setInterval(newImage,8000);$('auto-image').textContent='Stop auto-cycle'}};
+  let wipeArmed=false,wipeTimeout;$('wipe').onclick=()=>{if(!wipeArmed){wipeArmed=true;$('wipe').textContent='Tap again within 6 seconds';wipeTimeout=setTimeout(()=>{wipeArmed=false;$('wipe').textContent='Wipe local data'},6000);return}clearTimeout(wipeTimeout);wipeArmed=false;localStorage.removeItem(KEY);state={...defaults,logs:[]};$('wipe').textContent='Wipe local data';renderLog();say('Local check-ins erased.')};
+  let sound=false;$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(sound));say(sound?'Sound preference enabled.':'Sound off.')};renderLog();
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>say('Offline storage could not be enabled in this browser.'));
+})();
+</script>
+</body>
+</html>
