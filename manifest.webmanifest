@@ -1,0 +1,18 @@
+{
+  "name": "I Want To Be Free",
+  "short_name": "Be Free",
+  "description": "A private, offline-friendly toolkit for grounding and breathing exercises.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff8ff",
+  "theme_color": "#e0f2fe",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
